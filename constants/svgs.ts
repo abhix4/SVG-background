@@ -1727,6 +1727,46 @@ export const backgrounds = [
         fill="#78350f"/>
 </svg>
 `
+  },
+  {
+    name:"Grid",
+    svg:`<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="none"/>
+  
+  <!-- Grid pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#333333" stroke-width="1"/>
+    </pattern>
+  </defs>
+  
+  <!-- Apply grid pattern -->
+  <rect width="800" height="600" fill="url(#grid)"/>
+</svg>`
+  },
+   {
+    name:"Dot Grid",
+    svg:`<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="none"/>
+  <defs>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.5" fill="#444444"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots)"/>
+</svg>`
+  },{
+    name:"isometric grid",
+    svg:`<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="none"/>
+  <defs>
+    <pattern id="isometric" width="60" height="34.64" patternUnits="userSpaceOnUse">
+      <path d="M 0 17.32 L 30 0 L 60 17.32 M 30 0 L 30 34.64" fill="none" stroke="#2a2a3e" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#isometric)"/>
+</svg>`
   }
 ]
 
