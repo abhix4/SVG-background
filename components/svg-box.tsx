@@ -21,7 +21,7 @@ export default function SVGBackgrounds() {
         SVG backgrounds.
       </h1>
       <div
-            className="[&_svg]:w-full [&_svg]:h-220 [&_svg]:block"
+            className="[&_svg]:w-full [&_svg]:h-full [&_svg]:block"
             dangerouslySetInnerHTML={{ __html: backgrounds[selected].svg }}
         />
 
