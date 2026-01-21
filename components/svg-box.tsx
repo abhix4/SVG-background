@@ -36,7 +36,7 @@ export default function SVGBackgrounds() {
 
         <p className="text-gray-500 mb-8">Click any background to preview, then copy the code</p>
       </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
           {backgrounds.map((bg, idx) => (
             <button
               key={idx}
