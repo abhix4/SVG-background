@@ -1300,6 +1300,311 @@ export const backgrounds = [
 </svg>`
   },
   {
+    name:"Fungal",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Dark atmospheric background -->
+    <linearGradient id="darkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#1a1410;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0f0f0f;stop-opacity:1"/>
+    </linearGradient>
+
+    <!-- Fungal gradients -->
+    <radialGradient id="fungalGlow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#8b6914;stop-opacity:0.9"/>
+      <stop offset="50%" style="stop-color:#6b4e11;stop-opacity:0.7"/>
+      <stop offset="100%" style="stop-color:#4a3410;stop-opacity:0.3"/>
+    </radialGradient>
+
+    <radialGradient id="fungalGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#9b7922;stop-opacity:0.8"/>
+      <stop offset="60%" style="stop-color:#7b5e18;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#3a2a0f;stop-opacity:0.2"/>
+    </radialGradient>
+
+    <radialGradient id="sporeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#a67c00;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#a67c00;stop-opacity:0"/>
+    </radialGradient>
+
+    <!-- Organic textures -->
+    <filter id="organicTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" seed="2"/>
+      <feColorMatrix type="saturate" values="0.3"/>
+      <feBlend mode="multiply"/>
+    </filter>
+
+    <filter id="fungalEdge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="sporeBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <!-- Light beam gradient -->
+    <linearGradient id="dustBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b6914;stop-opacity:0"/>
+      <stop offset="50%" style="stop-color:#8b6914;stop-opacity:0.08"/>
+      <stop offset="100%" style="stop-color:#8b6914;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark background -->
+  <rect width="100%" height="100%" fill="url(#darkBg)"/>
+  
+  <!-- Ambient texture overlay -->
+  <rect width="100%" height="100%" fill="#1a1410" opacity="0.3" filter="url(#organicTexture)"/>
+
+  <!-- Dust/light beams -->
+  <g opacity="0.4">
+    <rect x="-500" y="200" width="3000" height="150" fill="url(#dustBeam)" transform="rotate(-15 960 540)"/>
+    <rect x="-500" y="600" width="3000" height="120" fill="url(#dustBeam)" transform="rotate(-15 960 540)"/>
+    <rect x="-500" y="850" width="3000" height="180" fill="url(#dustBeam)" transform="rotate(-15 960 540)"/>
+  </g>
+
+  <!-- Floating spores/particles -->
+  <g opacity="0.6" filter="url(#sporeBlur)">
+    <circle cx="250" cy="180" r="2.5" fill="#9b7922">
+      <animate attributeName="cy" values="180;220;180" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="420" cy="350" r="2" fill="#8b6914">
+      <animate attributeName="cy" values="350;380;350" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="250" r="3" fill="#a67c00">
+      <animate attributeName="cy" values="250;290;250" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.7;0.2" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="920" cy="450" r="2.5" fill="#9b7922">
+      <animate attributeName="cy" values="450;480;450" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1180" cy="320" r="2" fill="#8b6914">
+      <animate attributeName="cy" values="320;355;320" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1450" cy="580" r="3" fill="#a67c00">
+      <animate attributeName="cy" values="580;620;580" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.75;0.2" dur="13s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1650" cy="280" r="2.5" fill="#9b7922">
+      <animate attributeName="cy" values="280;315;280" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="350" cy="720" r="2" fill="#8b6914">
+      <animate attributeName="cy" values="720;755;720" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="780" cy="850" r="2.5" fill="#a67c00">
+      <animate attributeName="cy" values="850;885;850" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.25;0.85;0.25" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1200" cy="920" r="3" fill="#9b7922">
+      <animate attributeName="cy" values="920;960;920" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.75;0.3" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1580" cy="780" r="2" fill="#8b6914">
+      <animate attributeName="cy" values="780;815;780" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="13s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Main cordyceps fungal growth - center -->
+  <g transform="translate(960, 540)">
+    
+    <!-- Ambient glow -->
+    <circle cx="0" cy="0" r="450" fill="url(#sporeGlow)" opacity="0.3" filter="url(#softGlow)"/>
+    
+    <!-- Main stalk - twisted organic -->
+    <g filter="url(#fungalEdge)">
+      <path d="M 0 200 Q -15 150 -8 100 Q 0 50 8 0 Q 15 -50 5 -100 Q -5 -150 0 -200" 
+            stroke="#5a4420" stroke-width="35" fill="none" stroke-linecap="round" opacity="0.9"/>
+      <path d="M 0 200 Q -12 150 -6 100 Q 0 50 6 0 Q 12 -50 3 -100 Q -3 -150 0 -200" 
+            stroke="#6b5228" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 0 200 Q -8 150 -4 100 Q 0 50 4 0 Q 8 -50 2 -100 Q -2 -150 0 -200" 
+            stroke="#7a5e30" stroke-width="20" fill="none" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- Fungal branches - asymmetric growth -->
+    <g filter="url(#fungalEdge)" opacity="0.85">
+      <!-- Left branch cluster -->
+      <path d="M -8 50 Q -60 40 -95 65 Q -115 85 -105 105" 
+            stroke="#6b5228" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <path d="M -8 50 Q -50 55 -80 75" 
+            stroke="#7a5e30" stroke-width="12" fill="none" stroke-linecap="round"/>
+      
+      <path d="M -6 -20 Q -75 -35 -125 -15 Q -155 0 -145 25" 
+            stroke="#6b5228" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M -6 -20 Q -65 -30 -110 -10" 
+            stroke="#7a5e30" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+      <path d="M -5 -80 Q -55 -95 -90 -110 Q -115 -125 -105 -145" 
+            stroke="#6b5228" stroke-width="14" fill="none" stroke-linecap="round"/>
+
+      <!-- Right branch cluster -->
+      <path d="M 8 30 Q 70 25 110 45 Q 135 65 125 90" 
+            stroke="#6b5228" stroke-width="17" fill="none" stroke-linecap="round"/>
+      <path d="M 8 30 Q 60 30 95 50" 
+            stroke="#7a5e30" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+      <path d="M 6 -45 Q 80 -55 130 -35 Q 165 -15 155 10" 
+            stroke="#6b5228" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M 6 -45 Q 70 -50 120 -30" 
+            stroke="#7a5e30" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+      <path d="M 5 -120 Q 65 -140 105 -160 Q 130 -180 120 -200" 
+            stroke="#6b5228" stroke-width="13" fill="none" stroke-linecap="round"/>
+
+      <!-- Small tendrils -->
+      <path d="M -95 65 Q -105 55 -120 60 Q -130 68 -125 80" 
+            stroke="#7a5e30" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M 110 45 Q 125 38 140 45 Q 150 55 145 68" 
+            stroke="#7a5e30" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M -125 -15 Q -140 -25 -155 -18 Q -165 -8 -160 5" 
+            stroke="#7a5e30" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Fungal fruiting bodies (mushroom caps) -->
+    <g filter="url(#fungalEdge)">
+      <!-- Top cluster -->
+      <ellipse cx="0" cy="-200" rx="45" ry="35" fill="#8b6914" opacity="0.85"/>
+      <ellipse cx="0" cy="-205" rx="40" ry="30" fill="#9b7922" opacity="0.7"/>
+      <ellipse cx="-3" cy="-208" rx="25" ry="18" fill="#a67c00" opacity="0.5"/>
+      <circle cx="0" cy="-200" r="50" fill="url(#fungalGlow1)" opacity="0.4"/>
+
+      <!-- Left caps -->
+      <ellipse cx="-105" cy="105" rx="38" ry="28" fill="#8b6914" opacity="0.8"/>
+      <ellipse cx="-105" cy="100" rx="33" ry="24" fill="#9b7922" opacity="0.6"/>
+      <circle cx="-105" cy="105" r="42" fill="url(#fungalGlow1)" opacity="0.35"/>
+
+      <ellipse cx="-145" cy="25" rx="35" ry="26" fill="#8b6914" opacity="0.82"/>
+      <ellipse cx="-145" cy="21" rx="30" ry="22" fill="#9b7922" opacity="0.65"/>
+      <circle cx="-145" cy="25" r="40" fill="url(#fungalGlow2)" opacity="0.3"/>
+
+      <ellipse cx="-105" cy="-145" rx="32" ry="24" fill="#8b6914" opacity="0.8"/>
+      <ellipse cx="-105" cy="-148" rx="27" ry="20" fill="#9b7922" opacity="0.6"/>
+      <circle cx="-105" cy="-145" r="38" fill="url(#fungalGlow1)" opacity="0.32"/>
+
+      <!-- Right caps -->
+      <ellipse cx="125" cy="90" rx="40" ry="30" fill="#8b6914" opacity="0.83"/>
+      <ellipse cx="125" cy="86" rx="35" ry="26" fill="#9b7922" opacity="0.65"/>
+      <circle cx="125" cy="90" r="44" fill="url(#fungalGlow1)" opacity="0.36"/>
+
+      <ellipse cx="155" cy="10" rx="37" ry="28" fill="#8b6914" opacity="0.81"/>
+      <ellipse cx="155" cy="6" rx="32" ry="24" fill="#9b7922" opacity="0.63"/>
+      <circle cx="155" cy="10" r="42" fill="url(#fungalGlow2)" opacity="0.33"/>
+
+      <ellipse cx="120" cy="-200" rx="34" ry="25" fill="#8b6914" opacity="0.79"/>
+      <ellipse cx="120" cy="-203" rx="29" ry="21" fill="#9b7922" opacity="0.62"/>
+      <circle cx="120" cy="-200" r="39" fill="url(#fungalGlow1)" opacity="0.31"/>
+
+      <!-- Small caps on tendrils -->
+      <ellipse cx="-125" cy="80" rx="22" ry="16" fill="#8b6914" opacity="0.75"/>
+      <ellipse cx="-125" cy="77" rx="18" ry="13" fill="#9b7922" opacity="0.55"/>
+
+      <ellipse cx="145" cy="68" rx="24" ry="18" fill="#8b6914" opacity="0.77"/>
+      <ellipse cx="145" cy="65" rx="20" ry="15" fill="#9b7922" opacity="0.57"/>
+
+      <ellipse cx="-160" cy="5" rx="20" ry="15" fill="#8b6914" opacity="0.74"/>
+      <ellipse cx="-160" cy="2" rx="16" ry="12" fill="#9b7922" opacity="0.54"/>
+    </g>
+
+    <!-- Spore release effects -->
+    <g opacity="0.5">
+      <circle cx="0" cy="-210" r="3" fill="#a67c00">
+        <animate attributeName="cy" values="-210;-240;-270" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.3;0" dur="6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-8" cy="-215" r="2.5" fill="#9b7922">
+        <animate attributeName="cy" values="-215;-250;-285" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.2;0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="10" cy="-208" r="2" fill="#8b6914">
+        <animate attributeName="cy" values="-208;-235;-260" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.25;0" dur="8s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="-105" cy="95" r="2.5" fill="#a67c00">
+        <animate attributeName="cy" values="95;75;55" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.3;0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="125" cy="80" r="2" fill="#9b7922">
+        <animate attributeName="cy" values="80;60;40" dur="6.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.2;0" dur="6.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Bioluminescent spots on caps -->
+    <g opacity="0.6">
+      <circle cx="-2" cy="-205" r="4" fill="#d4a574">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="5" cy="-198" r="3" fill="#d4a574">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-108" cy="100" r="3.5" fill="#d4a574">
+        <animate attributeName="opacity" values="0.45;0.85;0.45" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="128" cy="85" r="3" fill="#d4a574">
+        <animate attributeName="opacity" values="0.5;0.95;0.5" dur="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-148" cy="20" r="3" fill="#d4a574">
+        <animate attributeName="opacity" values="0.4;0.75;0.4" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="158" cy="5" r="2.5" fill="#d4a574">
+        <animate attributeName="opacity" values="0.45;0.8;0.45" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Texture details on stalks -->
+    <g opacity="0.3" stroke="#4a3410" stroke-width="1.5" fill="none">
+      <path d="M -6 180 Q -8 175 -6 170"/>
+      <path d="M 4 160 Q 6 155 4 150"/>
+      <path d="M -5 130 Q -7 125 -5 120"/>
+      <path d="M 6 100 Q 8 95 6 90"/>
+      <path d="M -4 70 Q -6 65 -4 60"/>
+      <path d="M 5 40 Q 7 35 5 30"/>
+      <path d="M -6 10 Q -8 5 -6 0"/>
+      <path d="M 4 -30 Q 6 -35 4 -40"/>
+      <path d="M -5 -60 Q -7 -65 -5 -70"/>
+      <path d="M 6 -90 Q 8 -95 6 -100"/>
+      <path d="M -4 -120 Q -6 -125 -4 -130"/>
+      <path d="M 5 -160 Q 7 -165 5 -170"/>
+    </g>
+
+  </g>
+
+  <!-- Foreground decay/debris -->
+  <g opacity="0.15" filter="url(#fungalEdge)">
+    <ellipse cx="280" cy="980" rx="60" ry="25" fill="#4a3410"/>
+    <ellipse cx="850" cy="1020" rx="80" ry="35" fill="#4a3410"/>
+    <ellipse cx="1520" cy="995" rx="70" ry="30" fill="#4a3410"/>
+    <ellipse cx="1680" cy="1040" rx="55" ry="22" fill="#4a3410"/>
+  </g>
+
+  <!-- Vignette effect -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" style="stop-color:#000000;stop-opacity:0"/>
+    <stop offset="100%" style="stop-color:#000000;stop-opacity:0.7"/>
+  </radialGradient>
+  <rect width="100%" height="100%" fill="url(#vignette)"/>
+
+</svg>`
+  },
+  {
     name:"vercel",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
   <defs>
